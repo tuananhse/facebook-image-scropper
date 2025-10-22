@@ -66,21 +66,9 @@ if uploaded_file is not None:
     with col1:
         st.subheader("✂️ Thực hiện crop")
 
-    # 👇 Xác định vùng crop ban đầu (bắt đầu từ góc trái)
-    start_x = 0
-    start_y = 0
-    crop_width = int(img.width * 0.8)   # ví dụ crop 80% chiều rộng
-    crop_height = int(crop_width * aspect_ratio[1] / aspect_ratio[0])
-
-    # Đảm bảo không vượt quá chiều cao ảnh
-    crop_height = min(crop_height, img.height)
-
-    init_box = (start_x, start_y, start_x + crop_width, start_y + crop_height)
-
         cropped_img = st_cropper(
             img,
             realtime_update=realtime_update,
-            box=init_box,  
             box_color=box_color,
             aspect_ratio=aspect_ratio,
         )
